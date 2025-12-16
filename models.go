@@ -99,7 +99,7 @@ func (c *Client) GetAlerts(ctx context.Context, req GetAlertsRequest) (*GetAlert
 	if err != nil {
 		return nil, fmt.Errorf("failed to make request: %w", err)
 	}
-	httpResp.Body.Close()
+	defer httpResp.Body.Close()
 
 	resp, err := getAlertsResponseFromHTTPResponse(httpResp)
 	if err != nil {
